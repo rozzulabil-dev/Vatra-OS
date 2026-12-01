@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-label="VatraOS by Tech Solution Nusantara">
+  <defs>
+    <linearGradient id="vatraBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="vatraCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#60a5fa" />
+    </linearGradient>
+  </defs>
+  <!-- Geometric Router Shield Emblem -->
+  <g transform="translate(24, 22)">
+    <path d="M58 4 L108 22 L108 62 C108 92 84 110 58 118 C32 110 8 92 8 62 L8 22 Z" fill="url(#vatraBlue)" />
+    <path d="M58 12 L100 27 L100 61 C100 86 80 101 58 108 C36 101 16 86 16 61 L16 27 Z" fill="#0f172a" fill-opacity="0.22" />
+    <!-- Vatra V + Routing Nodes -->
+    <path d="M34 42 L58 84 L82 42" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="34" cy="42" r="5.5" fill="url(#vatraCyan)" />
+    <circle cx="82" cy="42" r="5.5" fill="url(#vatraCyan)" />
+    <circle cx="58" cy="84" r="5.5" fill="#ffffff" />
+  </g>
+  <!-- Wordmark (Adaptive neutral slate/blue for GitHub Light & Dark themes) -->
+  <text x="156" y="88" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="800" letter-spacing="-1.5" fill="#2563eb">Vatra<tspan fill="#64748b">OS</tspan></text>
+  <text x="159" y="118" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="1.8" fill="#64748b">INDEPENDENT LINUX NETWORK OS · VANTARA INFRASTRUCTURE TECHNOLOGY</text>
+</svg>
