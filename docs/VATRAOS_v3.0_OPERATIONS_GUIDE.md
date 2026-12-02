@@ -73,7 +73,7 @@ Refer to [HARDWARE_COMPATIBILITY.md](file:///C:/Users/lenovo/.gemini/antigravity
 2. **BGP `received-routes` Empty:**
    - Enable `soft-reconfiguration inbound` on the BGP neighbor if pre-policy routes are needed; otherwise VatraOS automatically falls back to FRR `accepted-routes`.
 3. **TLS `:8443` vs Localhost `:8080`:**
-   - When `ROUTER_TLS_CERT` & `ROUTER_TLS_KEY` are configured, remote HTTP `:8080` is disabled and bound to `127.0.0.1:8080` only. Connect VatraControl to `<router-ip>:8443` or via **VatraCloud Relay** (`https://cloud.techsolutionnusantara.co.id/<CODE>`).
+   - When `ROUTER_TLS_CERT` & `ROUTER_TLS_KEY` are configured, remote HTTP `:8080` is disabled and bound to `127.0.0.1:8080` only. Connect VatraControl to `<router-ip>:8443` or via **VatraCloud Relay** (`https://cloud.techsolutionnusantara.my.id/<CODE>`).
 
 ---
 

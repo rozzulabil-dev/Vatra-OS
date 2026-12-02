@@ -176,11 +176,35 @@ npm start                        # Launches VatraControl MDI client (default :82
 node scripts/verify-release-gate.mjs
 ```
 
+### Remote Management via VatraCloud (`cloud.techsolutionnusantara.my.id`)
+
+VatraOS connects outbound over HTTPS/WSS (`:443`) to `https://cloud.techsolutionnusantara.my.id`, so no public IP or inbound port-forwarding is required.
+
+1. **Check Device ID, Claim Code, and relay status** on the router (`vatra-cli`):
+   ```text
+   show service cloud-remote
+   show cloud status
+   ```
+2. **Ensure `cloud-remote` points to `https://cloud.techsolutionnusantara.my.id` and is enabled** (default on fresh installs):
+   ```text
+   configure terminal
+   ip service cloud-remote url https://cloud.techsolutionnusantara.my.id
+   ip service cloud-remote enable
+   end
+   write memory
+   ```
+3. **Claim the router on `https://cloud.techsolutionnusantara.my.id`**:
+   Sign in (Free Community or Business Organization) and claim the router using the `Device ID` + `Claim Code`, or open the `Claim URL (QR)` printed by `show service cloud-remote`.
+4. **Access remotely**:
+   Manage the router directly from the VatraCloud dashboard (`https://cloud.techsolutionnusantara.my.id`), or connect the **VatraControl** desktop client to the router's Cloud Identity URL (`https://cloud.techsolutionnusantara.my.id/<CODE>`).
+5. **Re-binding / transfer**:
+   To unbind a router and generate a fresh Claim Code, run `cloud reset-binding confirm` in `vatra-cli`.
+
 ---
 
 ## 7. Documentation & Contact
 
 - **Operations Guide:** [docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md](docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md)
-- **Release Notes & Roadmaps:** [docs/RELEASE_NOTES_v3.0.0.md](docs/RELEASE_NOTES_v3.0.0.md) · [docs/VATRAOS_ROADMAP_v3.1.md](docs/VATRAOS_ROADMAP_v3.1.md)
+- **Release Notes & Roadmaps:** [docs/RELEASE_NOTES_v4.0.0.md](docs/RELEASE_NOTES_v4.0.0.md) · [docs/RELEASE_NOTES_v5.0.0-alpha.md](docs/RELEASE_NOTES_v5.0.0-alpha.md) · [docs/RELEASE_NOTES_v3.0.0.md](docs/RELEASE_NOTES_v3.0.0.md) · [docs/VATRAOS_ROADMAP_v3.1.md](docs/VATRAOS_ROADMAP_v3.1.md)
 - **Hardware Compatibility:** [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md)
 - **Website & Commercial Inquiries:** **[https://techsolutionnusantara.my.id](https://techsolutionnusantara.my.id)** · **[https://cloud.techsolutionnusantara.my.id](https://cloud.techsolutionnusantara.my.id)**
