@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "vapa-qual-v1",
+  "experiment": "vapa-expC-repeatability",
+  "vapaVersion": "5.0.0-alpha.2",
+  "gitCommit": "7e8fbd1",
+  "timestamp": "2026-12-02T07:29:08.000Z",
+  "sourceHost": "VATRA-STG-PEER (enp0s3)",
+  "target": "10.72.0.41",
+  "summary": {
+    "totalIterations": 6,
+    "passedIterations": 6,
+    "failedIterations": 0,
+    "passRatePct": 100,
+    "idleFalsePositives": 0,
+    "idlePassed": true,
+    "avgPreApplyDelayMs": 220.37,
+    "avgPostApplyDelayMs": 8.1,
+    "overallPassed": true
+  },
+  "iterations": [
+    { "iterationId": "iter-1-r1-450mbit-p1", "run": 1, "rateCap": "450mbit", "streams": 1, "workloadClass": "non_bloat_control", "iperfRecvMbps": 625.58, "preApplyDelayMs": 11.22, "postApplyDelayMs": 11.22, "delayReductionPct": 0, "allPassed": true },
+    { "iterationId": "iter-2-r1-450mbit-p8", "run": 1, "rateCap": "450mbit", "streams": 8, "workloadClass": "heavy_saturation", "iperfRecvMbps": 395.99, "preApplyDelayMs": 139.59, "postApplyDelayMs": 10.12, "delayReductionPct": 92.75, "allPassed": true },
+    { "iterationId": "iter-3-r2-450mbit-p1", "run": 2, "rateCap": "450mbit", "streams": 1, "workloadClass": "non_bloat_control", "iperfRecvMbps": 627.77, "preApplyDelayMs": 8.64, "postApplyDelayMs": 8.64, "delayReductionPct": 0, "allPassed": true },
+    { "iterationId": "iter-4-r2-450mbit-p8", "run": 2, "rateCap": "450mbit", "streams": 8, "workloadClass": "heavy_saturation", "iperfRecvMbps": 412.09, "preApplyDelayMs": 463.62, "postApplyDelayMs": 4.52, "delayReductionPct": 99.03, "allPassed": true },
+    { "iterationId": "iter-5-r3-450mbit-p1", "run": 3, "rateCap": "450mbit", "streams": 1, "workloadClass": "non_bloat_control", "iperfRecvMbps": 654.59, "preApplyDelayMs": 8.72, "postApplyDelayMs": 8.72, "delayReductionPct": 0, "allPassed": true },
+    { "iterationId": "iter-6-r3-450mbit-p8", "run": 3, "rateCap": "450mbit", "streams": 8, "workloadClass": "heavy_saturation", "iperfRecvMbps": 418.1, "preApplyDelayMs": 690.41, "postApplyDelayMs": 5.37, "delayReductionPct": 99.22, "allPassed": true }
+  ]
+}

@@ -26,6 +26,9 @@
             <img src="./assets/vatra-icon.png" alt="" class="pill-icon" />
             <span>VatraCloud</span>
           </a>
+          <a class="pill-btn" href="https://github.com/rozzulabil-dev/Vatra-OS/blob/main/docs/v500/QUALIFICATION_v5.0.0-alpha.md" target="_blank" rel="noopener">
+            <span>⚡ VAPA v5.0-alpha.3</span>
+          </a>
           <a class="pill-btn" href="https://github.com/rozzulabil-dev/Vatra-OS/blob/main/docs/QUALIFICATION_v2.1.0_SOAK.md" target="_blank" rel="noopener">
             <span>📑 Qualification Report</span>
           </a>
@@ -57,6 +60,7 @@
           <li><strong>&lt; 4s</strong> automated route drift recovery via ownership-aware kernel self-healing with deterministic <strong>3-way route ownership</strong> governance.</li>
           <li><strong>Carrier-Grade Routing &amp; Safety</strong> featuring BGP, RPKI, BFD sub-second failover, VRRP + stateful conntrack sync, Safe Mode commit-confirm, and dual-slot A/B rollback.</li>
           <li><strong>Zero-Public-IP Fleet Control</strong> enabling encrypted outbound management behind NAT/CGNAT with persistent device revocation and 7-actor multi-tenant RBAC.</li>
+          <li><strong>VatraCore v4.0 &amp; VAPA v5.0.0-alpha.3</strong> adding Ed25519 Signed OTA, atomic <code>TransactionEngine</code>, fault-injection hardening (<strong>36/36 PASS</strong>), and closed-loop VM-to-VM bufferbloat mitigation (<strong>6/6 repeatability PASS</strong>, <strong>-92.75% to -99.22%</strong> loaded delay reduction, 0 false positives).</li>
           <li><strong>322.35 MiB Bootable ISO (v3.3.0)</strong> verified end-to-end by an automated release gate for x86-64 BIOS and UEFI deployments.</li>
         </ul>
 
@@ -90,6 +94,11 @@
           <img src="./assets/chart-soak-profile.svg" alt="72-Hour Continuous Live Soak Profile Chart" />
         </div>
         <figcaption>Fig. 3. Verified qualification suite coverage (left) and 72-hour continuous live soak &amp; recovery profile (right).</figcaption>
+      </figure>
+
+      <figure class="teaser-fig">
+        <img src="./assets/vapa-v5-repeatability-chart.svg" alt="VAPA v5.0.0-alpha.3 Closed-Loop Repeatability Chart" />
+        <figcaption>Fig. 4. VatraCore v5.0.0-alpha.3 (VAPA) live VM-to-VM closed-loop repeatability (6/6 PASS, 0 false positives on idle &amp; 1-stream; bare-metal 10G–40G open for Beta).</figcaption>
       </figure>
 
       <h3 class="sub-title">(1) Live Soak &amp; Self-Healing Verification</h3>

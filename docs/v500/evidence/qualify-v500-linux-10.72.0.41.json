@@ -1,0 +1,257 @@
+{
+  "vapaVersion": "5.0.0-alpha.1",
+  "host": {
+    "hostname": "VATRA-OS",
+    "platform": "linux",
+    "release": "6.12.118+deb13-amd64",
+    "arch": "x64",
+    "cpuCount": 4,
+    "nodeVersion": "v22.23.5",
+    "iface": "enp0s8",
+    "timestamp": "2026-12-01T20:20:09.517Z"
+  },
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "checks": [
+    {
+      "id": "phase1_cpu_proc_stat",
+      "ok": true,
+      "detail": "cores=4"
+    },
+    {
+      "id": "phase1_irq_proc_interrupts",
+      "ok": true,
+      "detail": "hotCore=0 skewRatio=1"
+    },
+    {
+      "id": "phase1_nic_sysfs",
+      "ok": true,
+      "detail": "rx=1 tx=1 numa=-1"
+    },
+    {
+      "id": "phase2_admission_and_shadow_controller",
+      "ok": true,
+      "detail": "profiles=5 shadowAction=none"
+    },
+    {
+      "id": "phase3_queue_capabilities_and_plan",
+      "ok": true,
+      "detail": "strategy=single_fq_codel qdiscStatus=ok jain=1"
+    },
+    {
+      "id": "phase4_xdp_or_netdev_plan",
+      "ok": true,
+      "detail": "effectiveMode=nftables_netdev fallbackUsed=true reason=clang_or_bpftool_unavailable bpftool=false clang=false"
+    },
+    {
+      "id": "phase5_vpp_eligibility_probe",
+      "ok": true,
+      "detail": "eligible=false blockers=5"
+    },
+    {
+      "id": "cli_show_vapa_commands",
+      "ok": true,
+      "detail": "4 show vapa subcommands verified"
+    },
+    {
+      "id": "api_baseline",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "id": "api_status",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "id": "api_queues",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "id": "api_xdpPlan",
+      "ok": true,
+      "detail": "http=200"
+    },
+    {
+      "id": "api_dataplaneStatus",
+      "ok": true,
+      "detail": "http=200"
+    }
+  ],
+  "evidence": {
+    "baseline": {
+      "cpuCoreCount": 4,
+      "irq": {
+        "status": "ok",
+        "hotCore": 0,
+        "skewRatio": 1,
+        "imbalanced": false
+      },
+      "nic": {
+        "iface": "enp0s8",
+        "numaNode": -1,
+        "rxQueues": 1,
+        "txQueues": 1,
+        "pcieSpeed": null,
+        "pcieWidth": null,
+        "channels": null,
+        "status": "ok"
+      },
+      "tuningPlan": {
+        "iface": "enp0s8",
+        "numaNode": 0,
+        "recommendedRssQueues": 1,
+        "mappings": [
+          {
+            "irq": "16",
+            "name": "IO-APIC 16-fasteoi enp0s8",
+            "targetCpu": 0
+          }
+        ]
+      }
+    },
+    "phase2": {
+      "fastAdmission": {
+        "eligibleForFastPath": true,
+        "profile": "fast",
+        "reasons": [
+          "all_eligibility_checks_passed"
+        ],
+        "preserveSemantics": true
+      },
+      "latencyAdmission": {
+        "eligibleForFastPath": false,
+        "profile": "latency",
+        "reasons": [
+          "latency_sensitive_traffic"
+        ],
+        "preserveSemantics": true
+      },
+      "subscriberAdmission": {
+        "eligibleForFastPath": false,
+        "profile": "subscriber",
+        "reasons": [
+          "subscriber_policy_and_accounting"
+        ],
+        "preserveSemantics": true
+      },
+      "controllerStatus": {
+        "mode": "shadow",
+        "activeProfile": "fast",
+        "consecutiveDegraded": 0,
+        "holdDownUntil": 0,
+        "pendingValidation": false,
+        "history": []
+      },
+      "evalResult": {
+        "ok": true,
+        "mode": "shadow",
+        "cause": "none",
+        "action": "none",
+        "confidence": 0,
+        "applied": false,
+        "migrateActiveFlows": false,
+        "activeProfile": "fast"
+      }
+    },
+    "phase3": {
+      "queueCaps": {
+        "mq": false,
+        "fqCodel": false,
+        "cake": false,
+        "cakeMq": false
+      },
+      "queuePlan": {
+        "iface": "enp0s8",
+        "strategy": "single_fq_codel",
+        "txQueues": 1,
+        "ecn": true,
+        "l4s": false,
+        "commands": [
+          "tc qdisc replace dev enp0s8 root fq_codel ecn"
+        ],
+        "rollbackCommands": [
+          "tc qdisc del dev enp0s8 root"
+        ]
+      },
+      "qdiscStatus": "ok",
+      "fairness": {
+        "queueCount": 4,
+        "activeQueues": 1,
+        "jainIndex": 1,
+        "totalDrops": 0,
+        "maxDropQueue": null,
+        "congestionHotspot": false
+      }
+    },
+    "phase4": {
+      "kernelCaps": {
+        "schCake": false,
+        "nftNetdev": true,
+        "bpftool": false,
+        "clang": false,
+        "conntrack": true
+      },
+      "xdpPlan": {
+        "effectiveMode": "nftables_netdev",
+        "fallbackUsed": true,
+        "fallbackReason": "clang_or_bpftool_unavailable",
+        "rollbackCommands": [
+          "nft destroy table netdev vatra_vapa_fallback"
+        ]
+      }
+    },
+    "phase5": {
+      "activeBackend": "native-linux",
+      "vppEligibility": {
+        "eligible": false,
+        "vppInstalled": false,
+        "dpdkDevbind": false,
+        "hugepagesTotal": 0,
+        "hugepagesFree": 0,
+        "vfioPciLoaded": false,
+        "iommuEnabled": false,
+        "blockers": [
+          "vpp binary not installed",
+          "dpdk-devbind.py unavailable",
+          "HugePages_Total is 0",
+          "vfio_pci kernel module not loaded",
+          "IOMMU passthrough not enabled in /proc/cmdline"
+        ]
+      }
+    },
+    "cliOutputs": {
+      "status": "VAPA Version         : 5.0.0-alpha\nController Mode      : shadow\nActive Profile       : fast\nConsecutive Degraded : 0\nPending Validation   : false\nProcessing Profiles  : fast, latency, subscriber, secure, fallback",
+      "baseline": "VAPA Version         : 5.0.0-alpha\nInterface            : enp0s8\nCPU Cores            : 4 (ok)\nIRQ Status           : ok | hotCore=0 | skewRatio=1 | imbalanced=false\nNIC NUMA Node        : -1\nNIC Queues (RX/TX)   : 1 / 1 (combined=unavailable)\nPCIe Link            : unavailable\nRecommended RSS      : 1 queues (mappings=1)\nIRQ Affinity Mappings:\n  irq 16 (IO-APIC 16-fasteoi enp0s8) -> cpu 0",
+      "queues": "Interface            : enp0s8\nQueue Capabilities   : mq=false fq_codel=false cake=false cake_mq=false\nSelected Strategy    : mq_fq_codel (txQueues=4, ecn=true, l4s=false)\nQdisc Telemetry      : ok\nFairness Audit       : queues=4 active=1 jainIndex=1 totalDrops=0 hotspot=false\nPlanned TC Commands:\n  tc qdisc replace dev enp0s8 root handle 1: mq\n  tc qdisc replace dev enp0s8 parent 1:1 fq_codel ecn\n  tc qdisc replace dev enp0s8 parent 1:2 fq_codel ecn\n  tc qdisc replace dev enp0s8 parent 1:3 fq_codel ecn\n  tc qdisc replace dev enp0s8 parent 1:4 fq_codel ecn",
+      "dataplane": "Active Dataplane     : native-linux (default)\nVPP/DPDK Eligible    : false (experimental, opt-in)\nVPP / DPDK Tools     : vpp=false dpdk-devbind=false\nHugepages            : total=0 free=0\nVFIO / IOMMU         : vfio_pci=false iommu=false\nBlockers             : vpp binary not installed; dpdk-devbind.py unavailable; HugePages_Total is 0; vfio_pci kernel module not loaded; IOMMU passthrough not enabled in /proc/cmdline"
+    },
+    "apiResults": {
+      "baseline": {
+        "status": 200,
+        "ok": true
+      },
+      "status": {
+        "status": 200,
+        "ok": true
+      },
+      "queues": {
+        "status": 200,
+        "ok": true
+      },
+      "xdpPlan": {
+        "status": 200,
+        "ok": true
+      },
+      "dataplaneStatus": {
+        "status": 200,
+        "ok": true
+      }
+    }
+  }
+}

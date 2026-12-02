@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-label="VAPA v5.0.0-alpha.3 Repeatability Run 2 Chart">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="beforeBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <linearGradient id="afterBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+  <rect width="920" height="440" rx="14" fill="url(#bg)"/>
+  <text x="36" y="42" fill="#f8fafc" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700">VatraCore v5.0.0-alpha.3 (VAPA) — Closed-Loop Repeatability Run 2</text>
+  <text x="36" y="66" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="13">VM-to-VM Lab (VATRA-STG-PEER -&gt; 10.72.0.41, Debian 13 / Linux 6.12) · Commit 7e8fbd1 · 6/6 PASS (100%)</text>
+
+  <!-- Legend -->
+  <rect x="610" y="28" width="14" height="14" rx="3" fill="url(#beforeBar)"/>
+  <text x="630" y="40" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Pre-Apply Delay (ms)</text>
+  <rect x="765" y="28" width="14" height="14" rx="3" fill="url(#afterBar)"/>
+  <text x="785" y="40" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">Post-Apply (ms)</text>
+
+  <!-- Gridlines (0 to 700 ms, y=330 bottom to y=110 top -> height 220px) -->
+  <line x1="80" y1="330" x2="570" y2="330" stroke="#475569" stroke-width="1"/>
+  <line x1="80" y1="267" x2="570" y2="267" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="80" y1="204" x2="570" y2="204" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="80" y1="141" x2="570" y2="141" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="68" y="334" text-anchor="end" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">0 ms</text>
+  <text x="68" y="271" text-anchor="end" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">200 ms</text>
+  <text x="68" y="208" text-anchor="end" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">400 ms</text>
+  <text x="68" y="145" text-anchor="end" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">600 ms</text>
+
+  <!-- Run 1: 139.59 ms -> 10.12 ms (scale: 220/700 = 0.31428 px/ms) -->
+  <rect x="115" y="286" width="44" height="44" rx="4" fill="url(#beforeBar)"/>
+  <text x="137" y="279" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">139.59</text>
+  <rect x="167" y="324" width="44" height="6" rx="3" fill="url(#afterBar)"/>
+  <text x="189" y="317" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11" font-weight="700">10.12</text>
+  <text x="163" y="350" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Run 1 (8 streams)</text>
+  <text x="163" y="366" text-anchor="middle" fill="#34d399" font-family="Consolas, monospace" font-size="11">-92.75% · 396 Mbps</text>
+
+  <!-- Run 2: 463.62 ms -> 4.52 ms -->
+  <rect x="280" y="184" width="44" height="146" rx="4" fill="url(#beforeBar)"/>
+  <text x="302" y="177" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">463.62</text>
+  <rect x="332" y="326" width="44" height="4" rx="2" fill="url(#afterBar)"/>
+  <text x="354" y="319" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11" font-weight="700">4.52</text>
+  <text x="328" y="350" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Run 2 (8 streams)</text>
+  <text x="328" y="366" text-anchor="middle" fill="#34d399" font-family="Consolas, monospace" font-size="11">-99.03% · 412 Mbps</text>
+
+  <!-- Run 3: 690.41 ms -> 5.37 ms -->
+  <rect x="445" y="113" width="44" height="217" rx="4" fill="url(#beforeBar)"/>
+  <text x="467" y="106" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="11" font-weight="700">690.41</text>
+  <rect x="497" y="326" width="44" height="4" rx="2" fill="url(#afterBar)"/>
+  <text x="519" y="319" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11" font-weight="700">5.37</text>
+  <text x="493" y="350" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Run 3 (8 streams)</text>
+  <text x="493" y="366" text-anchor="middle" fill="#34d399" font-family="Consolas, monospace" font-size="11">-99.22% · 418 Mbps</text>
+
+  <!-- Right-hand Summary Card -->
+  <rect x="600" y="105" width="286" height="260" rx="10" fill="#0b1220" stroke="#334155"/>
+  <text x="620" y="135" fill="#38bdf8" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">Closed-Loop Verification</text>
+  <text x="620" y="164" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Idle False Positives: 0 (PASS)</text>
+  <text x="620" y="188" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">• 1-Stream Control (3/3): Unshaped</text>
+  <text x="630" y="206" fill="#94a3b8" font-family="Consolas, monospace" font-size="11">625-654 Mbps · 8.6-11.2 ms</text>
+  <text x="620" y="232" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">• 8-Stream Saturation (3/3): PASS</text>
+  <text x="630" y="250" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">single_cake 450mbit auto-commit</text>
+  <text x="620" y="278" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">• V5 Unit + Fault Suite: 36/36 PASS</text>
+  <text x="620" y="302" fill="#e2e8f0" font-family="Segoe UI, Arial, sans-serif" font-size="12">• Overall Repeatability: 6/6 (100%)</text>
+  <text x="620" y="334" fill="#fbbf24" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Status: Alpha Lab Verified</text>
+  <text x="620" y="350" fill="#94a3b8" font-family="Segoe UI, Arial, sans-serif" font-size="11">Bare-Metal 10G-40G Open for Beta</text>
+
+  <text x="36" y="414" fill="#64748b" font-family="Segoe UI, Arial, sans-serif" font-size="11">Vantara Infrastructure Technology · VatraOS VAPA (Vatra Adaptive Packet Architecture) · Canary Mode Closed-Loop Proof</text>
+</svg>

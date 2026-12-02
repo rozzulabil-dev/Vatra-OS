@@ -10,58 +10,176 @@
 <div align="center">
   <a href="https://techsolutionnusantara.my.id" target="_blank"><img alt="Vantara Infrastructure Technology" src="https://img.shields.io/badge/Vantara_Infrastructure_Technology-Official_Website-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white"/></a>
   <a href="https://cloud.techsolutionnusantara.my.id" target="_blank"><img alt="VatraCloud SaaS" src="https://img.shields.io/badge/VatraCloud-Fleet_Controller-0ea5e9?style=for-the-badge&logo=cloudflare&logoColor=white"/></a>
-  <a href="https://rozzulabil-dev.github.io/Vatra-OS/" target="_blank"><img alt="Research Portal" src="https://img.shields.io/badge/Research_Portal-v3.3.0-0f172a?style=for-the-badge&logo=githubpages&logoColor=white"/></a>
+  <a href="#3-iso-downloads--hardware-appliances"><img alt="VatraOS ISO v3.3.0" src="https://img.shields.io/badge/ISO_v3.3.0-322.35_MiB-16a34a?style=for-the-badge&logo=linux&logoColor=white"/></a>
 </div>
 
 <div align="center">
-  <img alt="72h Soak" src="https://img.shields.io/badge/72h_Soak-0_Restarts-0d9488?style=flat-square"/>
-  <img alt="Release Gate" src="https://img.shields.io/badge/Release_Gate-PASSED-16a34a?style=flat-square"/>
-  <img alt="Firewall" src="https://img.shields.io/badge/nftables-Default_Deny-4f46e5?style=flat-square"/>
-  <img alt="API Security" src="https://img.shields.io/badge/API-TLS_Hardened-334155?style=flat-square"/>
+  <img alt="VatraCore v4.0.0-rc1" src="https://img.shields.io/badge/VatraCore-v4.0.0--rc1-2563eb?style=flat-square"/>
+  <img alt="VAPA v5.0.0-alpha.3" src="https://img.shields.io/badge/VAPA-v5.0.0--alpha.3_(36%2F36_PASS)-7c3aed?style=flat-square"/>
+  <img alt="Repeatability" src="https://img.shields.io/badge/Repeatability-6%2F6_PASS_(100%25)-10b981?style=flat-square"/>
+  <img alt="72h Soak" src="https://img.shields.io/badge/72h_Soak_(v2.1)-0_Restarts-0d9488?style=flat-square"/>
+  <img alt="Signed OTA" src="https://img.shields.io/badge/OTA-Ed25519_Signed-16a34a?style=flat-square"/>
+  <img alt="Firewall" src="https://img.shields.io/badge/nftables-Default_Deny_G3--G10-4f46e5?style=flat-square"/>
+  <img alt="API Security" src="https://img.shields.io/badge/API-TLS_:8443_Hardened-334155?style=flat-square"/>
 </div>
 
 <br>
 
-> **Proprietary Source & Methodology Notice:** This public repository publishes verified qualification reports, release artifacts, documentation, and research milestones for **VatraOS**. Internal source code, reconciliation heuristics, and production build pipelines are maintained privately by **Vantara Infrastructure Technology**.
+<div align="center">
+  <b><a href="docs/QUALIFICATION_v4.0.0.md">v4.0.0 Qualification</a> · <a href="docs/RELEASE_NOTES_v4.0.0.md">v4.0.0 Notes</a> · <a href="docs/v500/VAPA_ARCHITECTURE_SPEC.md">VAPA v5.0 Spec</a> · <a href="docs/v500/QUALIFICATION_v5.0.0-alpha.md">v5.0-alpha Qualification</a> · <a href="docs/RELEASE_NOTES_v5.0.0-alpha.md">v5.0.0-alpha.3 Notes</a></b>
+</div>
 
 ---
 
-## 1. Overview
+## 1. Introduction
 
-**VatraOS** is an independent, Debian-based Linux Network Operating System built for **ISPs, Managed Service Providers (MSPs), and Multi-Site Enterprises** by **[Vantara Infrastructure Technology](https://techsolutionnusantara.my.id)**.
+**VatraOS** is an independent, Debian-based Linux Network Operating System built for **ISPs, Managed Service Providers (MSPs), and Multi-Site Enterprises** by **[Vantara Infrastructure Technology](https://techsolutionnusantara.my.id)**. It unifies an FRRouting 10.3 control plane, `nftables` default-deny firewall, an ownership-aware Netlink self-healing engine, a fast multi-window desktop client (**VatraControl**), and a zero-public-IP cloud fleet controller (**VatraCloud**).
 
-- **Routing & Control Plane:** FRRouting (`bgp`, `ospf`, `bfd`, `rpki`, `ldp`), VRRP + stateful conntrack sync, VRF/EVPN/MPLS overlays, and `nftables` default-deny security.
-- **Resilience & Self-Healing:** Ownership-aware kernel drift recovery (`< 4s`), 3-way route ownership governance, Safe Mode commit-confirm, and dual-slot A/B image rollback.
-- **Management Ecosystem:** **VatraControl** (multi-window NOC client with **Vatra Neighbor** peer discovery) and **VatraCloud** (zero-public-IP outbound fleet controller with multi-tenant RBAC).
+> **NOTE:** For production ISP eBGP deployments, enable `routing/bgp.ispHardening = true` (`RFC 8212` `bgp ebgp-requires-policy`, role-based `maximum-prefix`, and bogon/RPKI anti-route-leak policies) and run `GET /api/v1/bgp/isp-audit`.
+
+<div align="center">
+  <img src="docs/assets/vatraos-qualification-chart.svg" alt="VatraOS v3.3.0 Qualification Summary" width="85%" />
+</div>
 
 ---
 
-## 2. Bootable ISO Releases
+## 2. Architecture Summary
+
+**Control Plane & Self-Healing (`router-os/`)**
+- **FRRouting 10.3 + Linux 6.12:** Native `bgpd`, `ospfd`, `bfdd`, `ldpd`, and `frr-rpki-rtrlib` (`-M rpki`), plus `keepalived` + `conntrackd` for stateful active-standby HA, `vxlan` / `mpls_router` overlays, and `Suricata` IDS/IPS hooks.
+- **Kernel Reconciler & Safe Mode:** Netlink observer (`ip monitor link address route`) with `750ms` debounce, 5-failure circuit breaker, and `.pending-tx.json` commit-confirm rollback; live-verified to restore deleted routes in **`< 4s`**.
+
+**VatraControl MDI & VatraCloud Fleet (`public/` & `vatra-cloud/`)**
+- **VatraControl (`v3.3.0`):** Lightweight multi-window MDI client supporting live REST (`:8443` TLS), streaming `ping`/`traceroute`, interactive `Vatra-CLI`, and MNDP discovery.
+- **VatraCloud SaaS:** Multi-tenant **Free vs Business (`CTN-ORG-XXXXXX`)** workspaces, 5-role org RBAC, append-only `audit.jsonl`, and **Cloud Router Identity** (`cloud.techsolutionnusantara.my.id/[CODE]`) over NAT-traversing `RelayHub`.
+
+---
+
+## 2B. VatraCore v4.0 & Vatra Adaptive Packet Architecture (VAPA v5.0)
+
+### VatraCore v4.0.0 (`v4.0.0-rc1`)
+- **Atomic `TransactionEngine`:** Candidate isolation, semantic diff, `commit-confirm` auto-rollback, `txLock`, `Idempotency-Key`, and server-derived actor attribution.
+- **Zero-Bypass RBAC & Audit:** `priv 15/10/0` enforced across `/api/v1/*`, `/rest/*`, and **VatraCloud Relay** (`v4_read` / `v4_write`), with `security-audit.jsonl` and `security.auth_denied` webhooks.
+- **Ed25519 Signed OTA & Encrypted Backup:** Fail-closed Ed25519 manifest verification (`scripts/sign-ota-release.mjs`), VatraCloud `/updates/*` hosting, interrupted-upgrade boot recovery, and AES-256-GCM encrypted config backup/restore.
+- **Observability:** Prometheus `/api/v1/metrics`, read-only `LiveKernelReader` (FIB, qdisc stats, XDP/netdev counters, FRR BGP/BFD peers), and capability-aware panels in **VatraControl**.
+
+### Vatra Adaptive Packet Architecture (VAPA — VatraCore v5.0)
+Rather than forcing all traffic through a single rigid path, **VAPA** separates the **Control/Decision Plane** (`routerd`) from the **Kernel/eBPF Data Plane** and routes each flow to the safest, fastest eligible profile:
+
+```mermaid
+flowchart LR
+    RX["NIC RX / RSS / IRQ"] --> ADM["Flow Admission Controller"]
+    ADM -->|"Eligible simple flow"| FP["Fast Path"]
+    ADM -->|"Latency sensitive"| LLQ["Low Latency Queue (AQM/L4S)"]
+    ADM -->|"PPPoE / Policy"| SVC["Service Path"]
+    ADM -->|"Complex / Unverified"| SLOW["Kernel Slow Path"]
+    FP --> TX["TX Scheduler / NIC TX"]
+    LLQ --> TX
+    SVC --> TX
+    SLOW --> TX
+```
+
+| Phase | Module | Deliverable |
+| :--- | :--- | :--- |
+| **Phase 0–1** | `router-os/lib/vapa-kernel-tuner.mjs` | Per-core `/proc/stat`, IRQ skew detection, NUMA/PCIe inspection, atomic IRQ affinity tuning |
+| **Phase 2** | `router-os/lib/vapa-engine.mjs` | Flow Admission Controller (5 profiles) & Shadow Congestion Controller with hysteresis + auto-rollback |
+| **Phase 3** | `router-os/lib/vapa-queue-engine.mjs` | `cake_mq`, `mq` + `fq_codel` + L4S (`ce_threshold 1ms`), HTB subscriber fairness, Jain's index |
+| **Phase 4** | `router-os/lib/vapa-xdp-engine.mjs` | Selective eBPF/XDP (`PERCPU_ARRAY` + `DEVMAP` `bpf_redirect_map`) with `nftables netdev` fallback |
+| **Phase 5** | `router-os/lib/vapa-vpp-backend.mjs` | Experimental VPP/DPDK eligibility probe, `startup.conf` generator, and benchmark comparator |
+
+<div align="center">
+  <img src="docs/assets/vapa-v5-repeatability-chart.svg" alt="VAPA v5.0.0-alpha.3 Repeatability Run 2 Chart" width="88%" />
+</div>
+
+> **VAPA v5.0.0-alpha.3 Lab Verification:** `36/36` automated V5 tests (including fault-injection) + `6/6 PASS (100%)` live VM-to-VM closed-loop repeatability (`-92.75%` to `-99.22%` loaded delay reduction, `0` idle/1-stream false positives). Bare-metal 10G–40G & `24h/72h` soak remain open for `v5.0.0-beta.1` ([Qualification Report](docs/v500/QUALIFICATION_v5.0.0-alpha.md)).
+
+---
+
+## 3. ISO Downloads & Supported Hardware Profiles
+
+### Bootable SquashFS ISO Releases
 
 | Version | Image File | Size | SHA-256 | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **v3.3.0 (Latest)** | `vatraos-v3.3.0-amd64.iso` | `322.35 MiB` | `61bbadfcbf4944d0e5b03f0a4156a72452fafbd7b6b5a79607f18e2775d9b7a6` | **QUALIFIED** |
-| **v3.0.0** | `vatraos-v3.0.0-amd64.iso` | `321.97 MiB` | `f86f3a5e5ca7df6a84501f22b2a02a291100943c61cf4fb81c5f38c8ddbc03fb` | Archived Milestone |
+| **v3.3.0 (Latest)** | `vatraos-v3.3.0-amd64.iso` | `322.35 MiB` (`338,006,016 B`) | `61bbadfcbf4944d0e5b03f0a4156a72452fafbd7b6b5a79607f18e2775d9b7a6` | **QUALIFIED** (Unified v3.3.0 + BFD/RPKI/HA/ISP Hardening) |
+| **v3.0.0** | `vatraos-v3.0.0-amd64.iso` | `321.97 MiB` (`337,606,656 B`) | `f86f3a5e5ca7df6a84501f22b2a02a291100943c61cf4fb81c5f38c8ddbc03fb` | Archived Milestone |
+
+### Supported Hardware Reference Profiles
+
+| Profile | Target Workload | Recommended NIC / Driver | Links & Throughput | Qualification Matrix |
+| :--- | :--- | :--- | :--- | :--- |
+| **Edge (`SOHO` / `SMB`)** | Branch, Hotspot, PPPoE, Multi-WAN | Intel `i226-V` (`igc`) / `i350` (`igb`) | 4× 2.5GbE / 1GbE | [Hardware Matrix](docs/HARDWARE_COMPATIBILITY.md) |
+| **Core (`ISP-10G`)** | ISP Edge BGP + RPKI + BFD + VRRP | Intel `X710` (`i40e`) / `E810` (`ice`) | 2–4× 10G SFP+ | [Hardware Matrix](docs/HARDWARE_COMPATIBILITY.md) |
+| **Carrier (`CARRIER-25G`)** | High-Throughput Core / IXP / EVPN | Mellanox `ConnectX-5/6` (`mlx5_core`) | 2× 25G/100G QSFP28 | [Hardware Matrix](docs/HARDWARE_COMPATIBILITY.md) |
 
 ---
 
-## 3. Qualification & Reliability Summary
+## 4. Verification & Qualification Results
 
-| Gate / Verification | Result | Reference |
-| :--- | :--- | :--- |
-| **72h Continuous Live Soak** | `72h09m52s` · `0` daemon restarts · `0 MiB` swap | [Soak Report](docs/QUALIFICATION_v2.1.0_SOAK.md) |
-| **Kernel Drift Recovery** | Auto-restored owned routes in `< 4s` with 3-way ownership | [Operations Guide](docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md) |
-| **VatraCloud Public Qualification** | Outbound NAT-traversal, persistent device revocation & 7-actor RBAC verified | [Cloud Qualification](docs/PUBLIC_CLOUD_QUALIFICATION.md) |
-| **Hardware Compatibility** | Transparent status tiers (`Compatible`, `Tested`, `Qualified`, `Unsupported`) | [Hardware Matrix](docs/HARDWARE_COMPATIBILITY.md) |
+All staging measurements below were captured on live nodes `10.72.0.36` (`Vatra-Cloud`) and `10.72.0.41` (`Vatra-Core` peering with `Mikrotik-Core` `10.72.0.1` AS `65001`) running FRRouting `10.3`, Linux `6.12.118`, `nftables` `default-deny` (`G3–G10`), and TLS `:8443`.
 
-> **Scope Note:** Current live soak testing runs on x86-64 virtualization (KVM/Proxmox). Physical bare-metal 10G/25G NIC benchmarks and thermal soak are scheduled for the next physical lab phase.
+### Table 1 — 72-Hour Reliability Soak & Live Staging Verification
+
+| Test / Gate | Window / Target | Measured Result | Evidence |
+| :--- | :--- | :--- | :--- |
+| **72h Continuous Reliability Soak** | `2026-11-27T10:11Z` → `2026-11-30T10:21Z` (`72h09m52s`) | `NRestarts=0` (`vatracloud`, `vatraos`, `frr`), `0 MiB` swap, `0` journal errors | [QUALIFICATION_v2.1.0_SOAK.md](docs/QUALIFICATION_v2.1.0_SOAK.md) |
+| **Firewall & API Hardening (`G3–G10`)** | `10.72.0.41` (`enp0s8`) | `policy drop` active, `iperf3`/`avahi` disabled, TLS `:8443` + `127.0.0.1:8080` | [V2.1.0_FIREWALL_STAGING_QUALIFICATION.md](docs/V2.1.0_FIREWALL_STAGING_QUALIFICATION.md) |
+| **Kernel Drift Self-Healing** | Deleted `table 201` default route on `10.72.0.41` | Auto-restored by Netlink reconciler in **`< 4s`** (`circuitOpen: false`) | `tests/v220-kernel-reconciler.test.mjs` |
+| **ISP BGP + BFD + RPKI (`v3.1.0`)** | `10.72.0.41` ↔ `10.72.0.1` | `bfdd=yes`, `frr-rpki-rtrlib` (`-M rpki`), `received/advertised` RIB live | `tests/v310-bfd-rpki.test.mjs` (`5/5 PASS`) |
+| **HA VRRP + Conntrackd (`v3.2.0`)** | `10.72.0.41` | `keepalived -t` syntax PASS, `conntrackd 1:1.4.8-2`, `124` live flows | `tests/v320-ha-conntrack.test.mjs` (`6/6 PASS`) |
+| **Carrier Overlay (`v3.3.0`)** | `10.72.0.41` | `vxlan` + `mpls_router` loaded, `vxlan999` live test, LDP `10.72.0.1` active | `tests/v330-carrier-defense.test.mjs` (`4/4 PASS`) |
+| **ISP BGP Hardening (`RFC 8212`)** | Audit & Anti-Route-Leak Engine | `auditIspBgpHardening()` + `PL-BOGONS-V4` / `RM-*-IN/OUT` verified | `tests/v331-isp-bgp-hardening.test.mjs` (`4/4 PASS`) |
+| **Release Gate Verification** | Full Repo (`v3.3.0`) | `syntax=53`, `sh_lf=9`, `manifest_files=170` → **PASS** | `scripts/verify-release-gate.mjs` |
+
+### Table 2 — Honest Platform Comparison
+
+| Capability | **VatraOS (`v3.3.0`)** | **VyOS** | **pfSense (FreeBSD)** | **BIRD (Linux + BIRD)** |
+| :--- | :--- | :--- | :--- | :--- |
+| **NOC GUI & MDI Workflow** | **Multi-window MDI + CLI + API** | CLI only | WebGUI (slower for routing) | Config files only |
+| **Zero-Public-IP Cloud Fleet** | **Built-in (`VatraCloud` + `RelayHub`)** | None built-in | None built-in | None |
+| **Self-Healing & Guardrails** | **Netlink Reconciler + Safe Mode + RFC 8212 Audit** | Commit-confirm + A/B | Config snapshots | Manual |
+| **BGP Full-Table / IXP Scale** | FRR 10.3 (pending >1M bare-metal bench) | **Battle-tested + VPP/DPDK** | Limited | **Fastest & lowest RAM** |
+| **Firewall / UTM Maturity** | `nftables` + Suricata IPS hooks | `nftables` | **Broadest UTM ecosystem** | None (routing only) |
 
 ---
 
-## 4. Links & Resources
+## 5. VatraCloud Platform & Ecosystem
 
-- **Official Website:** [https://techsolutionnusantara.my.id](https://techsolutionnusantara.my.id)
-- **VatraCloud Portal:** [https://cloud.techsolutionnusantara.my.id](https://cloud.techsolutionnusantara.my.id)
-- **Research & Qualification Page:** [https://rozzulabil-dev.github.io/Vatra-OS/](https://rozzulabil-dev.github.io/Vatra-OS/)
+Deploy VatraOS across your network without static public IPs or complex VPN jump hosts:
+
+- **Project Portal:** **[https://techsolutionnusantara.my.id](https://techsolutionnusantara.my.id)** (or **[GitHub Pages](https://rozzulabil-dev.github.io/Vatra-OS/)**) — Architecture overview, verified qualification metrics, and release portal.
+- **VatraCloud SaaS Controller:** **[https://cloud.techsolutionnusantara.my.id](https://cloud.techsolutionnusantara.my.id)** — Start on the **Free** plan, or upgrade to **Business (`CTN-ORG-XXXXXX`)** for shared team ownership, 5-role RBAC (`owner`, `admin`, `network_engineer`, `operator`, `auditor`), `audit.jsonl` compliance logs, and persistent `cloud.techsolutionnusantara.my.id/[CODE]` router endpoints.
+
+---
+
+## 6. Quickstart
+
+### Install VatraOS from ISO
+1. Flash `vatraos-v3.3.0-amd64.iso` to USB or attach to a VM (`>= 1 GiB` disk, `>= 2 GiB` recommended for A/B upgrades).
+2. Boot and log in (`vatraos` / `vatraos`) → run the disk installer:
+   ```bash
+   sudo vatraos-install-image --disk /dev/sda
+   ```
+3. Verify appliance status in `vatraos-cli`:
+   ```text
+   show version
+   show hardware
+   show system image
+   show reconcile
+   ```
+
+### Run VatraControl & Test Suite Locally
+```bash
+npm install
+npm start                        # Launches VatraControl MDI client (default :8299)
+node scripts/verify-release-gate.mjs
+```
+
+---
+
+## 7. Documentation & Contact
+
 - **Operations Guide:** [docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md](docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md)
+- **Release Notes & Roadmaps:** [docs/RELEASE_NOTES_v3.0.0.md](docs/RELEASE_NOTES_v3.0.0.md) · [docs/VATRAOS_ROADMAP_v3.1.md](docs/VATRAOS_ROADMAP_v3.1.md)
 - **Hardware Compatibility:** [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md)
+- **Website & Commercial Inquiries:** **[https://techsolutionnusantara.my.id](https://techsolutionnusantara.my.id)** · **[https://cloud.techsolutionnusantara.my.id](https://cloud.techsolutionnusantara.my.id)**

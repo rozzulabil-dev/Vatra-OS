@@ -1,0 +1,27 @@
+{
+  "benchmark": "vapa-v500-ratecap-sweep",
+  "timestamp": "2026-12-02T06:24:28.000Z",
+  "sourceHost": "VATRA-STG-PEER (enp0s3 via VirtualBox NAT)",
+  "targetHost": "VATRA-OS (10.72.0.41)",
+  "durationSec": 10,
+  "streams": 4,
+  "cakeSupported": true,
+  "results": [
+    { "mode": "unshaped", "rateCapMbps": 0, "recvMbps": 682.11, "retransmits": 0, "jainFairness": 0.9998, "pingAvgMs": 122.821, "pingP95Ms": 289, "pingMaxMs": 587, "lossPct": 0 },
+    { "mode": "htb_fq_codel", "rateCapMbps": 400, "recvMbps": 135.75, "retransmits": 1444, "jainFairness": 0.9946, "pingAvgMs": 1.754, "pingP95Ms": 3.98, "pingMaxMs": 4.62, "lossPct": 0 },
+    { "mode": "htb_fq_codel", "rateCapMbps": 450, "recvMbps": 155.78, "retransmits": 1001, "jainFairness": 0.9939, "pingAvgMs": 1.942, "pingP95Ms": 4.36, "pingMaxMs": 7.3, "lossPct": 0 },
+    { "mode": "htb_fq_codel", "rateCapMbps": 500, "recvMbps": 194.87, "retransmits": 310, "jainFairness": 0.9985, "pingAvgMs": 1.824, "pingP95Ms": 3.7, "pingMaxMs": 11.7, "lossPct": 0 },
+    { "mode": "htb_fq_codel", "rateCapMbps": 550, "recvMbps": 225.79, "retransmits": 93, "jainFairness": 1, "pingAvgMs": 2.128, "pingP95Ms": 3.58, "pingMaxMs": 22.7, "lossPct": 0 },
+    { "mode": "htb_fq_codel", "rateCapMbps": 600, "recvMbps": 251.16, "retransmits": 0, "jainFairness": 1, "pingAvgMs": 2.312, "pingP95Ms": 8.27, "pingMaxMs": 17.9, "lossPct": 0 },
+    { "mode": "cake", "rateCapMbps": 400, "recvMbps": 355.66, "retransmits": 10, "jainFairness": 1, "pingAvgMs": 5.041, "pingP95Ms": 10.9, "pingMaxMs": 16.2, "lossPct": 0 },
+    { "mode": "cake", "rateCapMbps": 450, "retransmits": 7, "recvMbps": 364.19, "jainFairness": 0.9998, "pingAvgMs": 4.419, "pingP95Ms": 7.02, "pingMaxMs": 9.7, "lossPct": 0 },
+    { "mode": "cake", "rateCapMbps": 500, "recvMbps": 371.41, "retransmits": 3, "jainFairness": 1, "pingAvgMs": 5.025, "pingP95Ms": 10.6, "pingMaxMs": 22.7, "lossPct": 0 },
+    { "mode": "cake", "rateCapMbps": 550, "recvMbps": 359.86, "retransmits": 14, "jainFairness": 1, "pingAvgMs": 4.892, "pingP95Ms": 11.7, "pingMaxMs": 22.1, "lossPct": 0 },
+    { "mode": "cake", "rateCapMbps": 600, "recvMbps": 357.81, "retransmits": 14, "jainFairness": 0.9998, "pingAvgMs": 4.716, "pingP95Ms": 9.15, "pingMaxMs": 15.1, "lossPct": 0 }
+  ],
+  "findings": {
+    "sweetSpot": "cake 450-500 Mbps (364-371 Mbps recv, 4.4-5.0 ms avg, 7.0-10.6 ms p95, Jain 0.9998-1.0)",
+    "cakeCeilingObservedMbps": 371.41,
+    "htbQuantumWarning": "sch_htb: quantum of class 10010 is big. Consider r2q change."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "benchmark": "vapa-v500-linux",
+  "label": "lab-loopback-load",
+  "timestamp": "2026-12-02T05:30:59.619Z",
+  "kernel": "Linux VATRA-OS 6.12.118+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20) x86_64 GNU/Linux",
+  "iface": "lo",
+  "target": "127.0.0.1",
+  "durationSec": 5,
+  "streams": 4,
+  "idleLatency": {
+    "count": 10,
+    "minMs": 0.037,
+    "p50Ms": 0.06,
+    "avgMs": 0.063,
+    "p95Ms": 0.079,
+    "p99Ms": 0.079,
+    "maxMs": 0.096
+  },
+  "underLoadLatency": {
+    "count": 25,
+    "minMs": 0.031,
+    "p50Ms": 0.045,
+    "avgMs": 0.062,
+    "p95Ms": 0.131,
+    "p99Ms": 0.172,
+    "maxMs": 0.173
+  },
+  "bufferbloatDeltaP95Ms": 0.052,
+  "throughput": {
+    "sentMbps": 31914.55,
+    "receivedMbps": 31908.43,
+    "retransmits": 118
+  },
+  "qdiscDropsDelta": 0,
+  "qdiscOverlimitsDelta": 0
+}

@@ -1,0 +1,41 @@
+{
+  "benchmark": "vapa-v500-vm2vm",
+  "label": "vm2vm-after-vapa-aqm",
+  "timestamp": "2026-12-02T06:04:42.000Z",
+  "sourceHost": "VATRA-STG-PEER (10.0.2.15 via VirtualBox NAT)",
+  "targetHost": "VATRA-OS (10.72.0.41, enp0s8)",
+  "aqmConfig": "cake bandwidth 500mbit diffserv4 nat wash (with htb+fq_codel fallback)",
+  "durationSec": 15,
+  "streams": 4,
+  "underLoadLatency": {
+    "transmitted": 75,
+    "received": 75,
+    "lossPct": 0,
+    "minMs": 0.6,
+    "avgMs": 4.82,
+    "maxMs": 18.062,
+    "mdevMs": 3.286
+  },
+  "throughput": {
+    "sentMbps": 382,
+    "receivedMbps": 379,
+    "sentMBytes": 682,
+    "receivedMBytes": 677,
+    "retransmits": 12,
+    "perStreamRecvMbps": [94.8, 94.7, 94.5, 94.6],
+    "jainFairnessIndex": 0.999999
+  },
+  "comparisonVsBaseline": {
+    "avgLatencyBeforeMs": 143.257,
+    "avgLatencyAfterMs": 4.82,
+    "avgLatencyReductionPct": 96.64,
+    "maxLatencyBeforeMs": 838.633,
+    "maxLatencyAfterMs": 18.062,
+    "maxSpikeReductionPct": 97.85,
+    "jitterBeforeMs": 182.197,
+    "jitterAfterMs": 3.286,
+    "jitterReductionPct": 98.2,
+    "packetLossBeforePct": 1.33333,
+    "packetLossAfterPct": 0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "experiment": "vapa-expC-closed-loop-automation",
+  "timestamp": "2026-12-02T06:43:33.263Z",
+  "target": "10.72.0.41",
+  "egressIface": "enp0s3",
+  "selectedStrategy": "single_cake",
+  "rateCap": "450mbit",
+  "idleRttMs": 1.21,
+  "iperfRecvMbps": 424.13,
+  "allPassed": true,
+  "checks": {
+    "detectedBufferbloat": true,
+    "hysteresisProtectedTick1": true,
+    "autoAppliedOnTick2": true,
+    "latencyImprovedAndCommitted": true,
+    "antiFlappingHoldDownPassed": true,
+    "autoRollbackOnDegradationPassed": true
+  },
+  "timeline": [
+    {
+      "tick": 1,
+      "queueDelayMs": 121.59,
+      "cause": "queue",
+      "action": "queue_optimization",
+      "suppressedBy": "hysteresis",
+      "applied": false,
+      "validationOutcome": null,
+      "activeProfile": "fast"
+    },
+    {
+      "event": "auto_apply",
+      "applyCount": 1,
+      "strategy": "single_cake",
+      "action": "queue_optimization"
+    },
+    {
+      "tick": 2,
+      "queueDelayMs": 116.04,
+      "cause": "queue",
+      "action": "queue_optimization",
+      "suppressedBy": null,
+      "applied": true,
+      "validationOutcome": null,
+      "activeProfile": "latency"
+    },
+    {
+      "tick": 3,
+      "queueDelayMs": 5.85,
+      "cause": "validation",
+      "action": "committed",
+      "suppressedBy": null,
+      "applied": false,
+      "validationOutcome": "committed",
+      "activeProfile": "latency"
+    },
+    {
+      "tick": 4,
+      "queueDelayMs": 3.9,
+      "cause": "none",
+      "action": "none",
+      "suppressedBy": null,
+      "applied": false,
+      "validationOutcome": null,
+      "activeProfile": "latency"
+    },
+    {
+      "tick": 5,
+      "queueDelayMs": 5.68,
+      "cause": "none",
+      "action": "none",
+      "suppressedBy": null,
+      "applied": false,
+      "validationOutcome": null,
+      "activeProfile": "latency"
+    }
+  ]
+}

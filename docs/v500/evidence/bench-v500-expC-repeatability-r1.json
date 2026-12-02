@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "vapa-qual-v1",
+  "experiment": "vapa-expC-repeatability",
+  "vapaVersion": "5.0.0-alpha.2",
+  "gitCommit": "03e7f09",
+  "timestamp": "2026-12-02T07:00:39.000Z",
+  "sourceHost": "VATRA-STG-PEER (enp0s3)",
+  "target": "10.72.0.41",
+  "summary": {
+    "totalIterations": 6,
+    "passedIterations": 2,
+    "failedIterations": 4,
+    "passRatePct": 33.33,
+    "idleFalsePositives": 0,
+    "idlePassed": true,
+    "avgPreApplyDelayMs": 18.93,
+    "avgPostApplyDelayMs": 6.57,
+    "overallPassed": false
+  },
+  "iterations": [
+    { "iterationId": "iter-1-r1-400mbit-p1", "run": 1, "rateCap": "400mbit", "streams": 1, "iperfRecvMbps": 631.69, "preApplyDelayMs": 5.11, "postApplyDelayMs": 9.11, "delayReductionPct": -78.28, "allPassed": false },
+    { "iterationId": "iter-2-r1-400mbit-p4", "run": 1, "rateCap": "400mbit", "streams": 4, "iperfRecvMbps": 427.57, "preApplyDelayMs": 74.04, "postApplyDelayMs": 4.96, "delayReductionPct": 93.3, "allPassed": true },
+    { "iterationId": "iter-3-r1-450mbit-p1", "run": 1, "rateCap": "450mbit", "streams": 1, "iperfRecvMbps": 650.13, "preApplyDelayMs": 7.34, "postApplyDelayMs": 3.98, "delayReductionPct": 45.78, "allPassed": false },
+    { "iterationId": "iter-4-r1-450mbit-p4", "run": 1, "rateCap": "450mbit", "streams": 4, "iperfRecvMbps": 533.51, "preApplyDelayMs": 6.96, "postApplyDelayMs": 12.75, "delayReductionPct": -83.19, "allPassed": false },
+    { "iterationId": "iter-5-r1-550mbit-p1", "run": 1, "rateCap": "550mbit", "streams": 1, "iperfRecvMbps": 641.09, "preApplyDelayMs": 1.54, "postApplyDelayMs": 5.45, "delayReductionPct": -253.9, "allPassed": false },
+    { "iterationId": "iter-6-r1-550mbit-p4", "run": 1, "rateCap": "550mbit", "streams": 4, "iperfRecvMbps": 428.57, "preApplyDelayMs": 18.61, "postApplyDelayMs": 3.17, "delayReductionPct": 82.97, "allPassed": true }
+  ],
+  "notes": [
+    "All 1-stream iterations (631-650 Mbps) stayed below the 15 ms queueDelayWarnMs threshold (1.54-7.34 ms), so VAPA correctly kept CAKE unapplied.",
+    "iter-4 (450mbit, 4 streams) showed delayed bloat onset on Tick 2 (6.96 ms) -> Tick 3 (12.75 ms) below the 15 ms trigger threshold.",
+    "Both 4-stream runs that crossed 15 ms (iter-2 at 74.04 ms -> 4.96 ms, iter-6 at 18.61 ms -> 3.17 ms) passed all 6 closed-loop checks."
+  ]
+}

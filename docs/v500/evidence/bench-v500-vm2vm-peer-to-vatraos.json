@@ -1,0 +1,44 @@
+{
+  "benchmark": "vapa-v500-vm2vm",
+  "label": "vm2vm-peer-to-vatraos",
+  "timestamp": "2026-12-02T05:57:39.000Z",
+  "sourceHost": "VATRA-STG-PEER (10.0.2.15 via VirtualBox NAT)",
+  "targetHost": "VATRA-OS (10.72.0.41, enp0s8)",
+  "kernelTarget": "Linux VATRA-OS 6.12.118+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.118-1 (2026-11-20) x86_64 GNU/Linux",
+  "durationSec": 15,
+  "streams": 4,
+  "idleLatency": {
+    "count": 3,
+    "minMs": 0.797,
+    "avgMs": 0.982,
+    "maxMs": 1.227,
+    "mdevMs": 0.18,
+    "lossPct": 0
+  },
+  "underLoadLatency": {
+    "transmitted": 75,
+    "received": 74,
+    "lossPct": 1.33333,
+    "minMs": 0.921,
+    "avgMs": 143.257,
+    "maxMs": 838.633,
+    "mdevMs": 182.197
+  },
+  "bufferbloatDeltaAvgMs": 142.275,
+  "bufferbloatDeltaMaxMs": 837.406,
+  "throughput": {
+    "sentMbps": 669,
+    "receivedMbps": 664,
+    "sentGBytes": 1.17,
+    "receivedGBytes": 1.16,
+    "retransmits": 0,
+    "perStreamRecvMbps": [151, 163, 182, 168]
+  },
+  "targetEnp0s8Counters": {
+    "prePackets": 388159,
+    "postPackets": 557675,
+    "deltaPackets": 169516,
+    "qdiscDrops": 0,
+    "irq16PerCpu": [783146, 0, 0, 0]
+  }
+}
