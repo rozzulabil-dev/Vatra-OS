@@ -101,8 +101,9 @@ flowchart LR
 
 | Version | Image File | Size | SHA-256 | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| **v5.0.0-alpha.3 (VAPA)** | `vatraos-v5.0.0-alpha.3-amd64.iso` | `322.38 MiB` (`338,044,928 B`) | `101d9aae3b48fb08e09dc529320e53b5fe8270a758832769d8cf6372f933d765` | **PRE-RELEASE** (VAPA `6/6` VM Repeatability + `36/36` Fault Suite) |
-| **v4.0.0 (Latest)** | `vatraos-v4.0.0-amd64.iso` | `322.39 MiB` (`338,046,976 B`) | `ab047d0eae97ac9cb3cd39c6e34e0621e59f676751c651409674a2e0393ed050` | **TESTING / RC** (Signed OTA + Atomic `TransactionEngine` + Proxy v4) |
+| **v5.1.0 (Latest Stable)** | `vatraos-v5.1.0-amd64.iso` | `322.40 MiB` (`338,057,216 B`) | `1cdf4a0ddd38c75e35beb3ea9c08037810cf6a15eb2a5e5296b546cffd756707` | **STABLE** (VAPA + Network Fundamentals + 28 Mixed-Config Fixes · `285/285 PASS`) — [Release Notes](docs/RELEASE_NOTES_v5.1.0.md) |
+| **v5.0.0-alpha.3 (VAPA)** | `vatraos-v5.0.0-alpha.3-amd64.iso` | `322.38 MiB` (`338,044,928 B`) | `101d9aae3b48fb08e09dc529320e53b5fe8270a758832769d8cf6372f933d765` | Pre-Release Milestone (VAPA `6/6` VM Repeatability + `36/36` Fault Suite) |
+| **v4.0.0** | `vatraos-v4.0.0-amd64.iso` | `322.39 MiB` (`338,046,976 B`) | `ab047d0eae97ac9cb3cd39c6e34e0621e59f676751c651409674a2e0393ed050` | Archived Milestone (Signed OTA + Atomic `TransactionEngine` + Proxy v4) |
 | **v3.3.0** | `vatraos-v3.3.0-amd64.iso` | `322.35 MiB` (`338,006,016 B`) | `61bbadfcbf4944d0e5b03f0a4156a72452fafbd7b6b5a79607f18e2775d9b7a6` | Archived Milestone (72h Soak + Carrier BGP/BFD/RPKI) |
 
 ### Supported Hardware Reference Profiles
@@ -156,7 +157,7 @@ Deploy VatraOS across your network without static public IPs or complex VPN jump
 ## 6. Quickstart
 
 ### Install VatraOS from ISO
-1. Flash `vatraos-v3.3.0-amd64.iso` to USB or attach to a VM (`>= 1 GiB` disk, `>= 2 GiB` recommended for A/B upgrades).
+1. Flash `vatraos-v5.1.0-amd64.iso` to USB or attach to a VM (`>= 1 GiB` disk, `>= 2 GiB` recommended for A/B upgrades).
 2. Boot and log in (`vatraos` / `vatraos`) → run the disk installer:
    ```bash
    sudo vatraos-install-image --disk /dev/sda
@@ -205,6 +206,6 @@ VatraOS connects outbound over HTTPS/WSS (`:443`) to `https://cloud.techsolution
 ## 7. Documentation & Contact
 
 - **Operations Guide:** [docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md](docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md)
-- **Release Notes & Roadmaps:** [docs/RELEASE_NOTES_v4.0.0.md](docs/RELEASE_NOTES_v4.0.0.md) · [docs/RELEASE_NOTES_v5.0.0-alpha.md](docs/RELEASE_NOTES_v5.0.0-alpha.md) · [docs/RELEASE_NOTES_v3.0.0.md](docs/RELEASE_NOTES_v3.0.0.md) · [docs/VATRAOS_ROADMAP_v3.1.md](docs/VATRAOS_ROADMAP_v3.1.md)
+- **Release Notes & Roadmaps:** [docs/RELEASE_NOTES_v5.1.0.md](docs/RELEASE_NOTES_v5.1.0.md) · [docs/RELEASE_NOTES_v4.0.0.md](docs/RELEASE_NOTES_v4.0.0.md) · [docs/RELEASE_NOTES_v5.0.0-alpha.md](docs/RELEASE_NOTES_v5.0.0-alpha.md) · [docs/RELEASE_NOTES_v3.0.0.md](docs/RELEASE_NOTES_v3.0.0.md) · [docs/VATRAOS_ROADMAP_v3.1.md](docs/VATRAOS_ROADMAP_v3.1.md)
 - **Hardware Compatibility:** [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md)
 - **Website & Commercial Inquiries:** **[https://techsolutionnusantara.my.id](https://techsolutionnusantara.my.id)** · **[https://cloud.techsolutionnusantara.my.id](https://cloud.techsolutionnusantara.my.id)**

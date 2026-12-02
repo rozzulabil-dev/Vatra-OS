@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
   const pathname = urlObj.pathname;
 
   if (req.method === 'GET' && pathname === '/api/health') {
-    sendJson(res, 200, { ok: true, service: 'tsn-web', company: 'Vantara Infrastructure Technology', domain: 'techsolutionnusantara.my.id', version: '4.0.0' });
+    sendJson(res, 200, { ok: true, service: 'tsn-web', company: 'Vantara Infrastructure Technology', domain: 'techsolutionnusantara.my.id', version: '5.1.0' });
     return;
   }
 

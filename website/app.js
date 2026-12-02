@@ -46,7 +46,7 @@ const I18N = {
     'cloud.title2': 'FREE COMMUNITY ATAU BUSINESS ORGANIZATION',
     'cloud.sub': 'Mulai gratis di VatraCloud atau gunakan paket Business Organization untuk manajemen tim NOC, RBAC, dan Cloud Router Identity tanpa IP publik.',
     'cloud.cta': 'BUKA VATRACLOUD',
-    'cloud.p1.desc': 'ISO VatraOS v4.0.0 penuh, VatraControl MDI lokal, dan pendaftaran cloud gratis untuk lab & edge router pribadi.',
+    'cloud.p1.desc': 'ISO VatraOS v5.1.0 penuh, VatraControl MDI lokal, dan pendaftaran cloud gratis untuk lab & edge router pribadi.',
     'cloud.p1.cta': 'DAFTAR GRATIS',
     'cloud.p2.desc': 'Organisasi CTN-ORG, 5-role RBAC tim NOC, Cloud Router Identity /[CODE], & audit.jsonl compliance log.',
     'cloud.p2.cta': 'BUKA PORTAL',
@@ -107,7 +107,7 @@ const I18N = {
     'cloud.title2': 'FREE COMMUNITY OR BUSINESS ORGANIZATION',
     'cloud.sub': 'Start free on VatraCloud or adopt Business Organization for NOC team RBAC and zero-public-IP Cloud Router Identity.',
     'cloud.cta': 'LAUNCH VATRACLOUD',
-    'cloud.p1.desc': 'Full VatraOS v4.0.0 ISO, local VatraControl MDI, and free cloud registration for labs & personal edge routers.',
+    'cloud.p1.desc': 'Full VatraOS v5.1.0 ISO, local VatraControl MDI, and free cloud registration for labs & personal edge routers.',
     'cloud.p1.cta': 'REGISTER FREE',
     'cloud.p2.desc': 'CTN-ORG organizations, 5-role NOC RBAC, Cloud Router Identity /[CODE], & append-only audit.jsonl compliance logs.',
     'cloud.p2.cta': 'OPEN PORTAL',
@@ -132,8 +132,8 @@ const HERO_SLIDES = [
       en: 'Independent network infrastructure software for routing, fleet management, and operational control — built on Linux-native networking, FRRouting 10.3, and zero-public-IP RelayHub.'
     },
     specs: {
-      id: ['Linux-Native VatraOS v4.0.0 / v5.0-alpha', 'FRR 10.3 BGP · RPKI · BFD', 'VatraControl MDI Client', 'VatraCloud Fleet /[CODE]', 'Ownership-Aware Reconciler', 'Soak 72j & Track C Terverifikasi'],
-      en: ['Linux-Native VatraOS v4.0.0 / v5.0-alpha', 'FRR 10.3 BGP · RPKI · BFD', 'VatraControl MDI Client', 'VatraCloud Fleet /[CODE]', 'Ownership-Aware Reconciler', '72h Soak & Track C Verified']
+      id: ['Linux-Native VatraOS v5.1.0 (Stable)', 'FRR 10.3 BGP · RPKI · BFD', 'VatraControl MDI Client', 'VatraCloud Fleet /[CODE]', 'Ownership-Aware Reconciler', '285/285 Tests & 72h Soak Verified'],
+      en: ['Linux-Native VatraOS v5.1.0 (Stable)', 'FRR 10.3 BGP · RPKI · BFD', 'VatraControl MDI Client', 'VatraCloud Fleet /[CODE]', 'Ownership-Aware Reconciler', '285/285 Tests & 72h Soak Verified']
     },
     ctaPrimary: { label: { id: 'JELAJAHI VATRAOS', en: 'EXPLORE VATRAOS' }, href: '#products' },
     ctaSecondary: { label: { id: 'VATRACLOUD', en: 'VATRACLOUD' }, href: '#vatracloud' },
@@ -157,20 +157,20 @@ const HERO_SLIDES = [
     alt: 'ISP & Core Routing Reference Architecture'
   },
   {
-    tab: { id: 'VatraOS v4.0 & v5.0 ISO', en: 'VatraOS v4.0 & v5.0 ISO' },
-    title: { id: 'VatraOS v4.0.0 & v5.0.0-alpha.3 ISO', en: 'VatraOS v4.0.0 & v5.0.0-alpha.3 ISO' },
+    tab: { id: 'VatraOS v5.1.0 (Stable)', en: 'VatraOS v5.1.0 (Stable)' },
+    title: { id: 'VatraOS v5.1.0 (Stable) ISO', en: 'VatraOS v5.1.0 (Stable) ISO' },
     summary: {
-      id: 'OS Router Linux independen berbasis Debian + FRR 10.3 + Kernel Reconciler (< 4s auto-heal) + VAPA adaptive queueing, ukuran 322.39 MiB (v4.0.0) & 322.38 MiB (v5.0.0-alpha.3) dengan dual-slot A/B rollback untuk x86-64.',
-      en: 'Independent Linux router OS based on Debian + FRR 10.3 + Kernel Reconciler (< 4s auto-heal) + VAPA adaptive queueing, 322.39 MiB (v4.0.0) & 322.38 MiB (v5.0.0-alpha.3) with dual-slot A/B rollback for x86-64.'
+      id: 'OS Router Linux independen berbasis Debian + FRR 10.3 + Kernel Reconciler (< 4s auto-heal) + VAPA adaptive queueing + Network Fundamentals lengkap (Bridge/LACP, MSS Clamp, DHCP/PPPoE Client, IPv6 RA, Chrony NTP), ukuran 322.40 MiB dengan dual-slot A/B rollback untuk x86-64.',
+      en: 'Independent Linux router OS based on Debian + FRR 10.3 + Kernel Reconciler (< 4s auto-heal) + VAPA adaptive queueing + hardened Network Fundamentals (Bridge/LACP, MSS Clamp, DHCP/PPPoE Client, IPv6 RA, Chrony NTP), 322.40 MiB with dual-slot A/B rollback for x86-64.'
     },
     specs: {
-      id: ['322.39 MiB Hybrid BIOS/UEFI', 'VAPA v5.0: -92.8% to -99.2% Delay', 'Soak 72j: 0 Restarts', 'Netlink Self-Heal < 4s', 'Ed25519 Signed OTA + A/B', 'Release Gate 75/75 PASS'],
-      en: ['322.39 MiB Hybrid BIOS/UEFI', 'VAPA v5.0: -92.8% to -99.2% Delay', '72h Soak: 0 Restarts', 'Netlink Self-Heal < 4s', 'Ed25519 Signed OTA + A/B', 'Release Gate 75/75 PASS']
+      id: ['322.40 MiB Hybrid BIOS/UEFI', 'VAPA: -92.8% to -99.2% Delay', '285/285 Automated Tests PASS', 'Bridge/LACP + DHCP/PPPoE Client', 'Ed25519 Signed OTA + A/B', 'Release Gate 75/75 PASS'],
+      en: ['322.40 MiB Hybrid BIOS/UEFI', 'VAPA: -92.8% to -99.2% Delay', '285/285 Automated Tests PASS', 'Bridge/LACP + DHCP/PPPoE Client', 'Ed25519 Signed OTA + A/B', 'Release Gate 75/75 PASS']
     },
     ctaPrimary: { label: { id: 'VERIFIKASI', en: 'VERIFICATION' }, href: '#qualification' },
-    ctaSecondary: { label: { id: 'RILIS GITHUB', en: 'GITHUB RELEASE' }, href: 'https://github.com/rozzulabil-dev/Vatra-OS/releases', external: true },
+    ctaSecondary: { label: { id: 'RILIS GITHUB', en: 'GITHUB RELEASE' }, href: 'https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.1.0', external: true },
     img: './assets/hero-iso.jpg?v=3.3.3',
-    alt: 'VatraOS v4.0.0 & v5.0.0-alpha.3 Dual-Slot A/B Image'
+    alt: 'VatraOS v5.1.0 Dual-Slot A/B Image'
   },
   {
     tab: { id: 'VatraCloud Fleet', en: 'VatraCloud Fleet' },
@@ -320,11 +320,11 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
 });
 
 window.copySha = function copySha() {
-  const sha = 'ab047d0eae97ac9cb3cd39c6e34e0621e59f676751c651409674a2e0393ed050';
+  const sha = '1cdf4a0ddd38c75e35beb3ea9c08037810cf6a15eb2a5e5296b546cffd756707';
   navigator.clipboard?.writeText(sha).catch(() => {});
   const el = document.getElementById('iso-sha');
   el.textContent = `COPIED: ${sha}`;
-  setTimeout(() => { el.textContent = `SHA-256 (v4.0.0): ${sha}`; }, 2200);
+  setTimeout(() => { el.textContent = `SHA-256 (v5.1.0): ${sha}`; }, 2200);
 };
 
 window.closeSearch = function closeSearch() {
@@ -342,7 +342,7 @@ function renderSearch(q) {
   const l = currentLang;
   const pool = [
     ...SOLUTIONS_ITEMS.map((s) => ({ title: `${s.title} (Reference Architecture)`, sub: `${s.tags.join(' · ')} — ${s.desc[l]}`, action: () => { closeSearch(); location.hash = '#solutions'; } })),
-    { title: 'VatraOS v4.0.0 & v5.0.0-alpha.3 ISO', sub: '322.39 MiB / 322.38 MiB SquashFS · GitHub Releases', action: () => window.open('https://github.com/rozzulabil-dev/Vatra-OS/releases', '_blank') },
+    { title: 'VatraOS v5.1.0 (Stable) ISO', sub: '322.40 MiB SquashFS · VAPA + Hardened Network Fundamentals', action: () => window.open('https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.1.0', '_blank') },
     { title: 'VatraCore v5.0.0-alpha.3 (VAPA)', sub: 'Adaptive Packet Architecture · 6/6 repeatability PASS (-92.8% to -99.2% delay)', action: () => window.open('https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.0.0-alpha.3', '_blank') },
     { title: 'VatraControl MDI', sub: 'Desktop multi-window NOC client', action: () => { closeSearch(); location.hash = '#products'; } },
     { title: 'Vantara Hardware (Coming Soon)', sub: 'Vatra Edge, Vatra Core, Vatra HA — Coming Soon', action: () => { closeSearch(); location.hash = '#hardware'; } },
