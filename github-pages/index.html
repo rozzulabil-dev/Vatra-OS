@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>VatraOS: Independent Linux Network Operating System</title>
-  <meta name="description" content="VatraOS research overview, 72-hour live soak verification, kernel self-healing, and v3.3.0 release artifacts by Vantara Infrastructure Technology." />
+  <meta name="description" content="VatraOS research overview, 72-hour live soak verification, kernel self-healing, and v4.0.0 and v5.0.0-alpha.3 (VAPA) release artifacts by Vantara Infrastructure Technology." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -27,10 +27,10 @@
             <span>VatraCloud</span>
           </a>
           <a class="pill-btn" href="https://github.com/rozzulabil-dev/Vatra-OS/blob/main/docs/v500/QUALIFICATION_v5.0.0-alpha.md" target="_blank" rel="noopener">
-            <span>⚡ VAPA v5.0-alpha.3</span>
+            <span>VAPA v5.0-alpha.3</span>
           </a>
           <a class="pill-btn" href="https://github.com/rozzulabil-dev/Vatra-OS/blob/main/docs/QUALIFICATION_v2.1.0_SOAK.md" target="_blank" rel="noopener">
-            <span>📑 Qualification Report</span>
+            <span>Qualification Report</span>
           </a>
           <a class="pill-btn" href="https://github.com/rozzulabil-dev/Vatra-OS" target="_blank" rel="noopener">
             <svg class="pill-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -171,6 +171,12 @@
               <td>100% SHA-256 parity between build and live nodes</td>
               <td><strong>PASS</strong></td>
             </tr>
+            <tr>
+              <td>VAPA v5.0.0-alpha.3 Adaptive Queueing</td>
+              <td>Closed-loop VM-to-VM bufferbloat mitigation &amp; fault-injection suite</td>
+              <td>36/36 unit/integration PASS; 6/6 live repeatability PASS (-92.75% to -99.22% delay, 0 idle FP)</td>
+              <td><strong>PASS</strong></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -188,7 +194,19 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>v3.3.0 (Latest)</strong></td>
+              <td><strong>v5.0.0-alpha.3 (Pre-Release)</strong></td>
+              <td><a href="https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.0.0-alpha.3" target="_blank" rel="noopener"><code>vatraos-v5.0.0-alpha.3-amd64.iso</code></a></td>
+              <td>322.38 MiB</td>
+              <td><code>101d9aae3b48fb08e09dc529320e53b5fe8270a758832769d8cf6372f933d765</code></td>
+            </tr>
+            <tr>
+              <td><strong>v4.0.0 (Latest Stable)</strong></td>
+              <td><a href="https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v4.0.0" target="_blank" rel="noopener"><code>vatraos-v4.0.0-amd64.iso</code></a></td>
+              <td>322.39 MiB</td>
+              <td><code>ab047d0eae97ac9cb3cd39c6e34e0621e59f676751c651409674a2e0393ed050</code></td>
+            </tr>
+            <tr>
+              <td>v3.3.0</td>
               <td><code>vatraos-v3.3.0-amd64.iso</code></td>
               <td>322.35 MiB</td>
               <td><code>61bbadfcbf4944d0e5b03f0a4156a72452fafbd7b6b5a79607f18e2775d9b7a6</code></td>
