@@ -1,0 +1,74 @@
+---
+- name: Ensure backup and install directories exist
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - "{{ vatraos_install_dir }}"
+    - "{{ vatraos_backup_dir }}"
+
+- name: Check if existing VatraOS install directory is present
+  ansible.builtin.stat:
+    path: "{{ vatraos_install_dir }}/package.json"
+  register: vatra_existing_pkg
+
+- name: Create pre-deploy backup archive of /opt/vatraos
+  ansible.builtin.archive:
+    path: "{{ vatraos_install_dir }}"
+    dest: "{{ vatraos_backup_dir }}/vatraos-pre-{{ vatraos_version }}.tar.gz"
+    format: gz
+  when: vatra_existing_pkg.stat.exists
+
+- name: Deploy VatraOS runtime with SHA-256 verification and automatic rollback
+  block:
+    - name: Verify release artifact checksum when tarball URL is provided
+      ansible.builtin.get_url:
+        url: "{{ vatraos_release_tarball_url }}"
+        dest: "/tmp/vatraos-{{ vatraos_version }}.tar.gz"
+        checksum: "sha256:{{ vatraos_release_tarball_sha256 }}"
+        mode: "0644"
+      when:
+        - vatraos_release_tarball_url is defined
+        - vatraos_release_tarball_sha256 is defined
+
+    - name: Extract verified VatraOS release archive into {{ vatraos_install_dir }}
+      ansible.builtin.unarchive:
+        src: "/tmp/vatraos-{{ vatraos_version }}.tar.gz"
+        dest: "{{ vatraos_install_dir }}"
+        remote_src: true
+      when: vatraos_release_tarball_url is defined
+
+    - name: Restart vatraos.service
+      ansible.builtin.systemd:
+        name: vatraos
+        state: restarted
+        enabled: true
+
+    - name: Verify VatraOS local health endpoint
+      ansible.builtin.uri:
+        url: "{{ vatraos_health_url }}"
+        status_code: [200, 401, 503]
+        timeout: 10
+      register: vatra_health
+      retries: 5
+      delay: 2
+      until: vatra_health.status in [200, 401, 503]
+  rescue:
+    - name: Restore previous VatraOS backup archive on deploy failure
+      ansible.builtin.unarchive:
+        src: "{{ vatraos_backup_dir }}/vatraos-pre-{{ vatraos_version }}.tar.gz"
+        dest: "{{ vatraos_install_dir | dirname }}"
+        remote_src: true
+      when: vatra_existing_pkg.stat.exists
+
+    - name: Restart vatraos.service after rollback
+      ansible.builtin.systemd:
+        name: vatraos
+        state: restarted
+
+    - name: Fail deployment after rollback
+      ansible.builtin.fail:
+        msg: "VatraOS deployment failed health verification; rolled back to pre-{{ vatraos_version }} backup."

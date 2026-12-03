@@ -1,0 +1,24 @@
+---
+vatraos_version: "5.1.0"
+vatraos_iso_sha256: "1cdf4a0ddd38c75e35beb3ea9c08037810cf6a15eb2a5e5296b546cffd756707"
+vatraos_install_dir: "/opt/vatraos"
+vatraos_backup_dir: "/var/backups"
+vatraos_cloud_url: "https://cloud.techsolutionnusantara.my.id"
+
+vatraos_mgmt_iface: "enp0s8"
+vatraos_mgmt_cidrs_v4:
+  - "10.72.0.0/24"
+  - "192.168.56.0/24"
+
+vatraos_control_plane_net_v4: "10.72.0.0/24"
+vatraos_local_router_ip_v4: "10.72.0.41"
+vatraos_bgp_peers_v4:
+  - "10.72.0.1"
+
+vatraos_ntp_servers:
+  - "pool.ntp.org"
+  - "time.cloudflare.com"
+
+vatraos_ssh_password_auth: "no"
+vatraos_allow_reboot: false
+vatraos_health_url: "http://127.0.0.1:8080/api/health"

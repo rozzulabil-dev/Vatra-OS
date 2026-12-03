@@ -1,0 +1,6 @@
+---
+- name: Atomic nftables Default-Deny Hardening
+  hosts: vatra_routers
+  become: true
+  roles:
+    - role: nftables_hardening

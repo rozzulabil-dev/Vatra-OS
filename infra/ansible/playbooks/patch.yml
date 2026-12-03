@@ -1,0 +1,7 @@
+---
+- name: Safe Linux OS Patching with Service Verification
+  hosts: vatra_routers:vatra_cloud
+  become: true
+  serial: 1
+  roles:
+    - role: linux_patching

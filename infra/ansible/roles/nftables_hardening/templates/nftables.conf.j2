@@ -1,0 +1,38 @@
+#!/usr/sbin/nft -f
+# Managed by Ansible (VatraOS nftables_hardening)
+table inet vatra_filter
+delete table inet vatra_filter
+
+table inet vatra_filter {
+  chain input {
+    type filter hook input priority 0; policy drop;
+    iifname "lo" accept comment "allow-loopback-ipc"
+    ct state invalid drop comment "drop-invalid-conntrack"
+    ct state established,related accept comment "allow-established-outbound"
+    ip protocol icmp icmp type { echo-request, destination-unreachable, time-exceeded, parameter-problem } limit rate 20/second burst 40 packets accept comment "allow-icmpv4"
+    meta l4proto icmpv6 icmpv6 type { nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert } accept comment "allow-icmpv6-ndp"
+    meta l4proto icmpv6 icmpv6 type { destination-unreachable, packet-too-big, time-exceeded, parameter-problem, echo-request } limit rate 20/second burst 40 packets accept comment "allow-icmpv6-pmtu-ping"
+{% if vatraos_mgmt_cidrs_v4 | length > 0 %}
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr { {{ vatraos_mgmt_cidrs_v4 | join(', ') }} } tcp dport 22 accept comment "mgmt-ssh-v4"
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr { {{ vatraos_mgmt_cidrs_v4 | join(', ') }} } tcp dport { 8080, 8443, 8728 } accept comment "mgmt-vatra-api-v4"
+{% endif %}
+{% if vatraos_bgp_peers_v4 | length > 0 %}
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr { {{ vatraos_bgp_peers_v4 | join(', ') }} } ip daddr {{ vatraos_local_router_ip_v4 }} tcp dport { 179, 646 } accept comment "cp-bgp-ldp-v4"
+{% endif %}
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr {{ vatraos_control_plane_net_v4 }} ip daddr { {{ vatraos_local_router_ip_v4 }}, 224.0.0.5, 224.0.0.6 } ip protocol 89 accept comment "cp-ospf-v4"
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr {{ vatraos_control_plane_net_v4 }} ip daddr 224.0.0.18 ip protocol 112 accept comment "cp-vrrp-v4"
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr {{ vatraos_control_plane_net_v4 }} ip daddr {{ vatraos_local_router_ip_v4 }} udp dport { 3784, 3785, 4784 } accept comment "cp-bfd-v4"
+    iifname "{{ vatraos_mgmt_iface }}" ip saddr {{ vatraos_control_plane_net_v4 }} ip daddr { {{ vatraos_local_router_ip_v4 }}, 225.0.0.50 } udp dport 3780 accept comment "cp-conntrackd-v4"
+  }
+
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state invalid drop
+    tcp flags syn tcp option maxseg size set rt mtu comment "clamp-mss-to-pmtu"
+    ct state established,related accept
+  }
+
+  chain output {
+    type filter hook output priority 0; policy accept;
+  }
+}

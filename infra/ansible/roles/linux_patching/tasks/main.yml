@@ -1,0 +1,35 @@
+---
+- name: Update apt package cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Perform safe OS package upgrade
+  ansible.builtin.apt:
+    upgrade: safe
+    autoremove: true
+    autoclean: true
+
+- name: Check if reboot is required after kernel/security patching
+  ansible.builtin.stat:
+    path: /var/run/reboot-required
+  register: vatra_reboot_flag
+
+- name: Reboot node when permitted and required
+  ansible.builtin.reboot:
+    msg: "VatraOS controlled post-patch reboot"
+    reboot_timeout: 300
+  when:
+    - vatra_reboot_flag.stat.exists
+    - vatraos_allow_reboot | default(false) | bool
+
+- name: Verify core services are active post-patching
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    state: started
+  loop:
+    - nftables
+    - chrony
+    - frr
+  register: vatra_svc_check
+  failed_when: vatra_svc_check.status.ActiveState | default('active') != 'active'

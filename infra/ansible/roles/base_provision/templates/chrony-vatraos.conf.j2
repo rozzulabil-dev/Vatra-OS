@@ -1,0 +1,7 @@
+# Managed by Ansible (VatraOS base_provision)
+{% for srv in vatraos_ntp_servers %}
+pool {{ srv }} iburst
+{% endfor %}
+driftfile /var/lib/chrony/chrony.drift
+makestep 1.0 3
+rtcsync

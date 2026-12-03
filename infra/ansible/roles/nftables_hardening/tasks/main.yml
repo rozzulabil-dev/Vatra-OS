@@ -1,0 +1,70 @@
+---
+- name: Ensure /etc/vatraos directory exists
+  ansible.builtin.file:
+    path: /etc/vatraos
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Check for existing /etc/vatraos/nftables.conf
+  ansible.builtin.stat:
+    path: /etc/vatraos/nftables.conf
+  register: vatra_nft_existing
+
+- name: Backup existing nftables.conf before atomic update
+  ansible.builtin.copy:
+    src: /etc/vatraos/nftables.conf
+    dest: /etc/vatraos/nftables.conf.bak
+    remote_src: true
+    mode: "0644"
+  when: vatra_nft_existing.stat.exists
+
+- name: Validate and apply nftables hardening ruleset with automatic rollback
+  block:
+    - name: Render candidate nftables ruleset
+      ansible.builtin.template:
+        src: nftables.conf.j2
+        dest: /etc/vatraos/nftables.conf.next
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Preflight syntax check candidate ruleset with nft -c -f
+      ansible.builtin.command: nft -c -f /etc/vatraos/nftables.conf.next
+      changed_when: false
+
+    - name: Promote candidate ruleset to /etc/vatraos/nftables.conf
+      ansible.builtin.copy:
+        src: /etc/vatraos/nftables.conf.next
+        dest: /etc/vatraos/nftables.conf
+        remote_src: true
+        mode: "0644"
+
+    - name: Mirror ruleset to /etc/nftables.conf for boot persistence
+      ansible.builtin.copy:
+        src: /etc/vatraos/nftables.conf
+        dest: /etc/nftables.conf
+        remote_src: true
+        mode: "0644"
+
+    - name: Apply hardened nftables ruleset atomically
+      ansible.builtin.command: nft -f /etc/vatraos/nftables.conf
+      changed_when: true
+  rescue:
+    - name: Restore previous nftables backup on failure
+      ansible.builtin.copy:
+        src: /etc/vatraos/nftables.conf.bak
+        dest: /etc/vatraos/nftables.conf
+        remote_src: true
+        mode: "0644"
+      when: vatra_nft_existing.stat.exists
+
+    - name: Re-apply previous nftables ruleset
+      ansible.builtin.command: nft -f /etc/vatraos/nftables.conf
+      when: vatra_nft_existing.stat.exists
+      changed_when: true
+
+    - name: Fail task after rollback
+      ansible.builtin.fail:
+        msg: "nftables hardening failed validation or apply; rolled back to previous ruleset."

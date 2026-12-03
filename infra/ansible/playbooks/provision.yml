@@ -1,0 +1,6 @@
+---
+- name: Base Provisioning for VatraOS Router Nodes
+  hosts: vatra_routers
+  become: true
+  roles:
+    - role: base_provision

@@ -206,6 +206,7 @@ VatraOS connects outbound over HTTPS/WSS (`:443`) to `https://cloud.techsolution
 ## 7. Documentation & Contact
 
 - **Operations Guide:** [docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md](docs/VATRAOS_v3.0_OPERATIONS_GUIDE.md)
+- **Infrastructure as Code (Ansible & Terraform):** [infra/README.md](infra/README.md)
 - **Release Notes & Roadmaps:** [docs/RELEASE_NOTES_v5.1.0.md](docs/RELEASE_NOTES_v5.1.0.md) · [docs/RELEASE_NOTES_v4.0.0.md](docs/RELEASE_NOTES_v4.0.0.md) · [docs/RELEASE_NOTES_v5.0.0-alpha.md](docs/RELEASE_NOTES_v5.0.0-alpha.md) · [docs/RELEASE_NOTES_v3.0.0.md](docs/RELEASE_NOTES_v3.0.0.md) · [docs/VATRAOS_ROADMAP_v3.1.md](docs/VATRAOS_ROADMAP_v3.1.md)
 - **Hardware Compatibility:** [docs/HARDWARE_COMPATIBILITY.md](docs/HARDWARE_COMPATIBILITY.md)
 - **Website & Commercial Inquiries:** **[https://techsolutionnusantara.my.id](https://techsolutionnusantara.my.id)** · **[https://cloud.techsolutionnusantara.my.id](https://cloud.techsolutionnusantara.my.id)**

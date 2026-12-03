@@ -1,0 +1,9 @@
+---
+- name: Full VatraOS Day-1 Provisioning, Hardening & Deploy
+  ansible.builtin.import_playbook: provision.yml
+
+- name: Apply Atomic nftables Hardening
+  ansible.builtin.import_playbook: nftables-hardening.yml
+
+- name: Deploy / Update VatraOS Runtime
+  ansible.builtin.import_playbook: deploy-vatraos.yml

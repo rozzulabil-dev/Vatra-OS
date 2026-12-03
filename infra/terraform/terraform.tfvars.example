@@ -1,0 +1,30 @@
+# Example lab variables (RFC 5737 documentation IPs — copy to terraform.tfvars locally)
+# Supply proxmox_api_token via environment variable: export TF_VAR_proxmox_api_token="vatraos@pve!iac=..."
+proxmox_endpoint     = "https://192.0.2.10:8006/"
+proxmox_insecure     = true
+proxmox_node         = "pve"
+datastore_id         = "local-lvm"
+iso_datastore_id     = "local"
+vatraos_version      = "5.1.0"
+vatraos_iso_filename = "vatraos-v5.1.0-amd64.iso"
+wan_bridge           = "vmbr0"
+lan_bridge           = "vmbr1"
+
+router_nodes = {
+  vatra-core-01 = {
+    vm_id     = 401
+    mgmt_ip   = "192.0.2.41"
+    cores     = 2
+    memory_mb = 2048
+    disk_gb   = 8
+    role      = "core"
+  }
+  vatra-edge-01 = {
+    vm_id     = 402
+    mgmt_ip   = "192.0.2.42"
+    cores     = 2
+    memory_mb = 2048
+    disk_gb   = 8
+    role      = "edge"
+  }
+}

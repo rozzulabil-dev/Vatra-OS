@@ -1,0 +1,7 @@
+---
+- name: Deploy or Upgrade VatraOS with Backup & Rollback
+  hosts: vatra_routers
+  become: true
+  serial: 1
+  roles:
+    - role: vatraos_deploy
