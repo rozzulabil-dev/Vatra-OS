@@ -39,7 +39,8 @@ const I18N = {
     'qual.q2.desc': 'Kernel Reconciler memantau Netlink (750ms debounce) dengan 3-way route ownership (Vatra, External, Unknown) & memulihkan drift secara aman.',
     'qual.q3.desc': 'FRR 10.3 dengan bfdd (&lt; 1s failover), frr-rpki-rtrlib, TCP-MD5, GTSM, bogon filter, & audit anti-route-leak otomatis.',
     'qual.q4.title': 'SINTAKS, HYGIENE & PARITAS SHA-256',
-    'qual.q4.desc': 'Terverifikasi melalui <code>verify-release-gate.mjs</code> (75 syntax checks, 13 LF scripts, 305 manifest files) serta Track C persistent revocation & 7-actor RBAC matrix.',
+    'qual.q4.desc': 'Terverifikasi melalui <code>verify-release-gate.mjs</code> (75 syntax checks, 13 LF scripts, 310 manifest files), 285/285 automated tests PASS, serta Track C persistent revocation & 7-actor RBAC matrix.',
+    'qual.vapa.desc': 'VatraOS v5.1.0 Stable: 285/285 automated tests PASS (78 suite), 6 celah Network Fundamentals &amp; 28 audit mixed-config selesai diperbaiki, serta 6/6 VAPA Repeatability PASS (delay turun 92.75%–99.22%, 0 false-positive); uji bare-metal 10G–40G dijadwalkan pada tahap lab fisik.',
     'qual.q5.title': 'CAKUPAN TRANSPARAN',
     'qual.q5.desc': 'Pengujian live saat ini berjalan di VM KVM/Proxmox; validasi line-rate 10G/25G bare-metal NIC, hardware offload, dan thermal soak fisik dijadwalkan pada tahap lab fisik berikutnya.',
     'cloud.title1': 'SCALE YOUR FLEET',
@@ -100,7 +101,8 @@ const I18N = {
     'qual.q2.desc': 'Kernel Reconciler monitors Netlink (750ms debounce) with 3-way route ownership (Vatra, External, Unknown) & safely restores managed drift.',
     'qual.q3.desc': 'FRR 10.3 with bfdd (&lt; 1s failover), frr-rpki-rtrlib, TCP-MD5, GTSM, bogon filtering, & automated anti-route-leak auditing.',
     'qual.q4.title': 'SYNTAX, HYGIENE & SHA-256 PARITY',
-    'qual.q4.desc': 'Verified via <code>verify-release-gate.mjs</code> (75 syntax checks, 13 LF scripts, 305 manifest files) plus Track C persistent revocation & 7-actor RBAC matrix.',
+    'qual.q4.desc': 'Verified via <code>verify-release-gate.mjs</code> (75 syntax checks, 13 LF scripts, 310 manifest files), 285/285 automated tests PASS, plus Track C persistent revocation & 7-actor RBAC matrix.',
+    'qual.vapa.desc': 'VatraOS v5.1.0 Stable: 285/285 automated tests PASS (78 suites), 6 Network Fundamentals &amp; 28 mixed-config audit items resolved, and 6/6 VAPA Repeatability PASS (92.75%–99.22% delay drop, 0 false positives); physical bare-metal 10G–40G tests are scheduled next.',
     'qual.q5.title': 'TRANSPARENT SCOPE',
     'qual.q5.desc': 'Live testing currently runs on KVM/Proxmox VMs; bare-metal 10G/25G NIC line-rate validation, hardware offload, and physical thermal soak are scheduled for the next physical lab phase.',
     'cloud.title1': 'SCALE YOUR FLEET',
@@ -144,8 +146,8 @@ const HERO_SLIDES = [
     tab: { id: 'ISP & Core Routing', en: 'ISP & Core Routing' },
     title: { id: 'Arsitektur ISP & Core Routing', en: 'ISP & Core Routing Architecture' },
     summary: {
-      id: 'Arsitektur referensi multi-upstream dan peering berbasis VatraOS v4.0.0, FRRouting 10.3, validasi RPKI ROA, anti-route-leak RFC 8212, dan BFD sub-detik di atas server x86-64.',
-      en: 'Reference architecture for multi-upstream and peering built on VatraOS v4.0.0, FRRouting 10.3, RPKI ROA validation, RFC 8212 anti-route-leak, and sub-second BFD on x86-64 servers.'
+      id: 'Arsitektur referensi multi-upstream dan peering berbasis VatraOS v5.1.0, FRRouting 10.3, validasi RPKI ROA, anti-route-leak RFC 8212, dan BFD sub-detik di atas server x86-64.',
+      en: 'Reference architecture for multi-upstream and peering built on VatraOS v5.1.0, FRRouting 10.3, RPKI ROA validation, RFC 8212 anti-route-leak, and sub-second BFD on x86-64 servers.'
     },
     specs: {
       id: ['Reference Architecture (10G/25G)', 'FRR 10.3 BGP + OSPF + LDP', 'RFC 8212 + RPKI + TCP-MD5', 'BFD < 1s Link Failover', 'nftables Default-Deny G10', 'VatraCloud Ready /[CODE]'],
@@ -343,7 +345,7 @@ function renderSearch(q) {
   const pool = [
     ...SOLUTIONS_ITEMS.map((s) => ({ title: `${s.title} (Reference Architecture)`, sub: `${s.tags.join(' · ')} — ${s.desc[l]}`, action: () => { closeSearch(); location.hash = '#solutions'; } })),
     { title: 'VatraOS v5.1.0 (Stable) ISO', sub: '322.40 MiB SquashFS · VAPA + Hardened Network Fundamentals', action: () => window.open('https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.1.0', '_blank') },
-    { title: 'VatraCore v5.0.0-alpha.3 (VAPA)', sub: 'Adaptive Packet Architecture · 6/6 repeatability PASS (-92.8% to -99.2% delay)', action: () => window.open('https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.0.0-alpha.3', '_blank') },
+    { title: 'VatraOS v5.1.0 Release Notes (Problem & Fix Audit)', sub: '6 Network Fundamentals + 28 Mixed-Config Fixes · 285/285 Tests PASS', action: () => window.open('https://github.com/rozzulabil-dev/Vatra-OS/releases/tag/v5.1.0', '_blank') },
     { title: 'VatraControl MDI', sub: 'Desktop multi-window NOC client', action: () => { closeSearch(); location.hash = '#products'; } },
     { title: 'Vantara Hardware (Coming Soon)', sub: 'Vatra Edge, Vatra Core, Vatra HA — Coming Soon', action: () => { closeSearch(); location.hash = '#hardware'; } },
     { title: 'Hardware Compatibility & Validation', sub: 'Compatible, Tested, Qualified & Unsupported definitions', action: () => { closeSearch(); location.hash = '#compatibility'; } },
